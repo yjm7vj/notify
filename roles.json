@@ -1,5 +1,45 @@
 [
 {
+"id": "ls:484795df-9f5d-4137-aada-8bc8059146a3",
+"company": "Tenstorrent",
+"title": "AI Software Intern",
+"location": "Austin, TX, Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5258901007",
+"score": 6,
+"tier": "B",
+"posted": 1791364641,
+"published": 0,
+"terms": [
+"N/A"
+],
+"season": "N/A",
+"pay": "$50/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798239483.5743175,
+"delivery": "board"
+},
+{
+"id": "ls:4bed7671-153b-4cbc-84ad-30fbb5e3f1f1",
+"company": "Pure Storage",
+"title": "Software Engineer Intern",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/purestorage/jobs/8249749",
+"score": 4,
+"tier": "B",
+"posted": 1791325536,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$8,500-10,000/mo (~$49-58/hr)",
+"bigco": false,
+"geo": "us",
+"found": 1798239483.5743175,
+"delivery": "board"
+},
+{
 "id": "ls:bdf30f76-458b-4527-9924-6423f7c5ebd4",
 "company": "DV Trading",
 "title": "AI Engineer Intern",
@@ -11275,26 +11315,6 @@
 ],
 "season": "N/A",
 "pay": "$35/hr",
-"bigco": false,
-"geo": "us",
-"found": 0,
-"delivery": "board"
-},
-{
-"id": "ls:484795df-9f5d-4137-aada-8bc8059146a3",
-"company": "Tenstorrent",
-"title": "AI Software Intern",
-"location": "Austin, TX, Santa Clara, CA",
-"url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5258901007",
-"score": 6,
-"tier": "B",
-"posted": 1791364641,
-"published": 0,
-"terms": [
-"N/A"
-],
-"season": "N/A",
-"pay": "$50/hr",
 "bigco": false,
 "geo": "us",
 "found": 0,
