@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-notify - Summer 2027 SWE/ML/quant internship alerts (fork of AbhigyaGoel/vigil, MIT).
+notify - Summer 2027 SWE / AI / ML engineering internship alerts (fork of AbhigyaGoel/vigil, MIT).
 
 Runs on GitHub Actions. Pulls the curated boards, the aggregator feeds and Workday,
 filters with a per-source policy, scores each survivor software/ML-first, and splits:
@@ -24,6 +24,7 @@ Modes:
 Stdlib only.
 """
 
+import gzip
 import html
 import json
 import os
@@ -75,6 +76,8 @@ def rx(key, default=None):
 
 INCLUDE = rx("include_keywords")
 EXCLUDE = rx("exclude_keywords")
+ROLE_REQUIRE = rx("role_require")   # title must match, on EVERY source incl. curated boards
+ROLE_BLOCK = rx("role_block")       # title must not match
 ATS_REQUIRE = rx("ats_require")
 TAGGED_SUB = rx("tagged_subregex")
 SEASON_TITLE = rx("season_title_drop")
@@ -301,7 +304,10 @@ DROP_SEASONS = set(CFG.get("season_drop_terms", []))
 A_SEASONS = set(CFG.get("season_a_terms", []))
 SCORING = [(w, re.compile(p, re.I)) for w, p in CFG.get("scoring", [])]
 MAX_AGE = CFG.get("max_age_days", 21) * 86400
-US_STATE = re.compile(r",\s*[A-Z]{2}(\b|$)")
+# Real state codes only: any two capitals would make "Dublin, IE" a US role.
+US_STATE = re.compile(
+    r",\s*(?:A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|"
+    r"PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\b")
 US_NAME = re.compile(r"\b(united states|usa|u\.s\.a?\.)\b", re.I)
 # ats_require lets "new grad"/"early career" programs through (some are intern
 # tracks); a title with no intern/co-op/student word is a full-time grad hire.
@@ -318,13 +324,15 @@ FIT_BUDGET = [40]        # separate budget for generic-SWE resume-fit fetches, s
 # ---------------- http ----------------
 
 def get_json(url, timeout=45):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    return json.loads(get_text(url, timeout))
 
 
 def get_text(url, timeout=30):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+        raw = r.read()
+    if raw[:2] == b"\x1f\x8b":          # some sites (amazon.jobs) gzip without being asked
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace")
 
 
 def post_json(url, payload, timeout=25):
@@ -439,13 +447,58 @@ _PAY_SUFFIX = re.compile(
     r"(?:\s*(?:-|–|—|to)\s*\$?\s?(\d{1,3}(?:\.\d{1,2})?))?"
     r"\s*(?:/\s*(?:hr|hour)\b|per\s+hour\b|(?:an|/)\s*hour\b|hourly\b)", re.I)
 _PAY_PREFIX = re.compile(
-    r"(?:hourly\s*(?:rate|pay|wage)|pay\s*rate)\D{0,40}\$\s?(\d{1,3}(?:\.\d{1,2})?)"
+    r"(?:hourly\s*(?:base\s*)?(?:rate|pay|wage)|pay\s*rate)\D{0,40}\$\s?(\d{1,3}(?:\.\d{1,2})?)"
     r"(?:\s*(?:-|–|—|to)\s*\$?\s?(\d{1,3}(?:\.\d{1,2})?))?", re.I)
 
 
+# Salaries: "$10,500/month", "$4,325/Week", "annual base salary is $130,000",
+# "between $90,000 and $120,000". The unit follows the figure or is named just before it.
+_BIG = r"(\d{1,3}(?:,\d{3})+|\d{4,6})(?:\.\d{1,2})?"
+_SALARY = re.compile(
+    r"(?<![A-Za-z])\$\s?" + _BIG + r"(?:\s*(?:USD)?\s*(?:-|–|—|to|and)\s*(?:USD)?\s*\$?\s?" + _BIG + r")?"
+    r"\s*(?:\(?USD\)?)?\s*(?:(?:/|per|an?)?\s*(year|yr|annum|annual|month|week)\w*)?", re.I)
+_USD_AFTER = re.compile(   # Amazon: "74,885.00 USD Annually"
+    r"(\d[\d,]*(?:\.\d{1,2})?)(?:\s*-\s*(\d[\d,]*(?:\.\d{1,2})?))?\s*USD\s+(annually|monthly|weekly|hourly)", re.I)
+_SALARY_LEAD = re.compile(r"salary|base pay|pay range|annual|monthly|weekly|compensation", re.I)
+_NOT_SALARY = re.compile(r"bonus|stipend|housing|relocation|equity|401|scholarship|award|prize|sign[- ]on", re.I)
+
+
+def extract_salary_range(text):
+    """(lo, hi) dollars from a stated weekly/monthly/yearly salary, or None. Weekly pay is
+    returned as hourly; monthly and yearly stay as is (display tells them apart by size)."""
+    m = _USD_AFTER.search(text)
+    if m:
+        lo = float(m.group(1).replace(",", ""))
+        hi = float(m.group(2).replace(",", "")) if m.group(2) else lo
+        div = 40 if m.group(3).lower() == "weekly" else 1
+        rng = (min(lo, hi) / div, max(lo, hi) / div)
+        if 10 <= display.hourly_mid(rng) <= 250:
+            return rng
+    for m in _SALARY.finditer(text):
+        lead = text[max(0, m.start() - 80):m.start()]
+        if _NOT_SALARY.search(lead[-30:]) or not (m.group(3) or _SALARY_LEAD.search(lead)):
+            continue
+        lo = float(m.group(1).replace(",", ""))
+        hi = float(m.group(2).replace(",", "")) if m.group(2) else lo
+        lo, hi = min(lo, hi), max(lo, hi)
+        unit = (m.group(3) or "").lower()
+        if unit == "week" or (not unit and re.search(r"weekly", lead, re.I)):
+            lo, hi = lo / 40, hi / 40
+        elif lo < display.ANNUAL_MIN and unit[:1] in ("y", "a"):
+            continue                       # "$5,000 per year" is a perk, not a salary
+        if 10 <= display.hourly_mid((lo, hi)) <= 250:
+            return lo, hi
+    return None
+
+
 def extract_pay_range(desc):
-    """(lo, hi) hourly $ from a stated range/single value, or None when no hourly
-    figure is found. Mirrors filters.mjs payRange."""
+    """(lo, hi) $ from a stated range/single value: hourly if one is given, else a
+    weekly/monthly/yearly salary, else None."""
+    desc = re.sub(r"\s+", " ", _HTML.sub(" ", html.unescape(html.unescape(desc or ""))))
+    return _hourly_range(desc) or extract_salary_range(desc)
+
+
+def _hourly_range(desc):
     m = _PAY_SUFFIX.search(desc or "") or _PAY_PREFIX.search(desc or "")
     if not m:
         return None
@@ -461,7 +514,7 @@ def extract_pay_range(desc):
 def extract_pay(desc):
     """Midpoint hourly $, or None - ambiguous, never a drop reason on its own."""
     r = extract_pay_range(desc)
-    return None if r is None else (r[0] + r[1]) / 2
+    return display.hourly_mid(r)
 
 
 def extract_signals(desc, structured=None):
@@ -538,9 +591,8 @@ def fetch_description(job, enrich, need_fit=False):
     fetch, which is gated (off at seed/dry) and budget-capped. A skipped or failed
     fetch returns {} and is NOT cached, so a later run can try again."""
     jid = job["id"]
-    # need_fit: a generic-SWE role is judged on resume fit; entries cached before
-    # the section-aware score existed lack it, so they're fetched again.
-    if jid in enrich and not (need_fit and "core_fit" not in enrich[jid]):
+    # Signals cached under other fit keywords or older parsing code are fetched again.
+    if jid in enrich and enrich[jid].get("v") == SIG_VERSION:
         return enrich[jid]
     desc = job.get("desc") or ""          # inline for curated boards
     structured = job.get("desc_html") or ""
@@ -561,6 +613,8 @@ def fetch_description(job, enrich, need_fit=False):
         except Exception:
             desc = ""
     sig = extract_signals(desc, structured) if desc else {}
+    if sig:
+        sig["v"] = SIG_VERSION
     if desc or inline:                    # cache real results; never cache skipped-empties
         enrich[jid] = sig
     return sig
@@ -847,6 +901,8 @@ def classify(job, enrich, trace=None):
     note("pass intern-gate")
     if EXCLUDE and EXCLUDE.search(blob):
         note("DROP seniority/role"); return "drop", "seniority"
+    if (ROLE_REQUIRE and not ROLE_REQUIRE.search(title)) or (ROLE_BLOCK and ROLE_BLOCK.search(title)):
+        note("DROP not a target role (role_require / role_block)"); return "drop", "role"
     if EXCLUDE_CO and company and EXCLUDE_CO.search(company):
         note("DROP excluded company"); return "drop", "excluded"
     if season_dropped(job.get("terms"), title):
@@ -912,13 +968,15 @@ def classify(job, enrich, trace=None):
     # every source: demoting to Tier B still pushed target-grade roles.
     if sig.get("grad_bad") or sig.get("grad_only"):
         note("DROP grad/degree mismatch"); return "drop", "grad"
-    # Gate on the TOP of a stated range: "$25-40/hr" can pay $40, so its midpoint
-    # must not demote it. Cached entries without pay_range fall back to the midpoint.
-    rng = sig.get("pay_range")
-    pay = rng[1] if rng else sig.get("pay")
+    # Gate on the MIDPOINT of the stated range, as an hourly rate: the top of a wide
+    # range is usually the PhD rate. The ATS's structured range wins over the description.
+    rng = job.get("pay_struct") or sig.get("pay_range")
+    pay = display.hourly_mid(rng) if rng else sig.get("pay")
     pay_floor = CFG.get("pay_floor_hourly") or 0
-    if pay is not None and pay_floor and pay < pay_floor:
-        note(f"DROP low-pay (${pay:.0f}/hr < ${pay_floor:.0f}/hr floor)"); return "drop", "low-pay"
+    if pay is not None and pay_floor and pay <= pay_floor:
+        note(f"DROP low-pay (${pay:.2f}/hr, must beat ${pay_floor:.2f}/hr)"); return "drop", "low-pay"
+    if pay is None and offlist and CFG.get("offlist_requires_pay"):
+        note("DROP pay not stated (off-list company)"); return "drop", "no-pay"
 
     # --- score & tier ---
     bs, ds = base_score(title), desc_score(sig)
@@ -978,7 +1036,7 @@ def _load(path, default):
     return default
 
 
-LOGIC_VERSION = "bc-2"  # Brahmjot's fork: target-company gate  # bump when filter/scoring CODE changes -> forces a silent reseed
+LOGIC_VERSION = "ks-1"  # role gate + midpoint pay gate  # bump when filter/scoring CODE changes -> forces a silent reseed
 # v2.6: added zapplyjobs low-latency feeds + Tier-B prompt-push.
 # v2.7: added registry-based auto-discovery of hardware/robotics boards; reseed so the
 # ~49 discovered boards' backlog seeds silently instead of flooding on first scan.
@@ -1025,11 +1083,16 @@ LOGIC_VERSION = "bc-2"  # Brahmjot's fork: target-company gate  # bump when filt
 # Traced to Shield AI's single "Software Engineer Intern" req (spans firmware/embedded,
 # flight SW, apps) landing board-only as an off-target function.
 
+SIG_VERSION = sha256(json.dumps([LOGIC_VERSION, CFG.get("resume_fit"), CFG.get("resume_fit_generic_cap")])
+                     .encode()).hexdigest()[:8]   # stamps cached description signals
+
+
 def config_hash():
     keys = ["include_keywords", "exclude_keywords", "exclude_companies", "include_categories",
             "soft_categories", "tagged_subregex", "season_drop_terms", "season_a_terms",
             "season_title_drop", "scoring", "tier_b_countries", "drop_countries",
             "desc_hw_keywords", "desc_clearance", "ats_require", "max_age_days",
+            "role_require", "role_block", "offlist_requires_pay",
             "pay_floor_hourly", "pay_preferred_hourly", "pay_midband_min_score",
             "edge_companies", "edge_company_score", "resume_fit", "resume_fit_min",
             "resume_fit_score", "resume_fit_generic_cap", "resume_fit_min_edge",
@@ -1227,12 +1290,12 @@ def do_explain(job_id):
 def test_alert():
     """Exercise the real delivery path in the real format. The title carries
     [TEST] so it can't be mistaken for a real role."""
-    rec = {"company": "Bedrock Robotics", "title": "[TEST] Embedded Systems Intern",
+    rec = {"company": "Bedrock Robotics", "title": "[TEST] Software Engineer Intern",
            "location": "San Francisco, CA",
            # Placeholder Apply target for the test push only. A real alert's click
            # target is rec["url"], the posting's own application page.
-           "url": "https://github.com/brahmjotchawla-lgtm/notify",
-           "pay": display.fmt_pay((40, 48)), "season": "Summer 2027",
+           "url": "https://github.com/AbhigyaGoel/vigil",
+           "pay": display.fmt_pay((50, 60)), "season": "Summer 2027",
            "published": time.time() - 2 * 86400, "found": time.time()}
     push_role(rec, "high")
     print("sent test push ->", rec["title"])

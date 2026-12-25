@@ -1,16 +1,17 @@
 {
- "_docs_1": "notify: Brahmjot's fork of vigil (MIT, github.com/AbhigyaGoel/vigil), retuned from hardware to SWE / ML / AI-infra / quant. Personal overrides go in config.local.json (gitignored) - any key there overrides the same key here WHOLESALE. The NTFY_TOPIC env var beats both.",
+ "_docs_1": "notify: fork of vigil (MIT, github.com/AbhigyaGoel/vigil), tuned for SWE / AI engineering / ML engineering internships that pay more than $44/hr. Personal overrides go in config.local.json (gitignored) - any key there overrides the same key here WHOLESALE. The NTFY_TOPIC env var beats both.",
  "_docs_3": "listings_repos roll over yearly (Summer2027 -> Summer2028). If one starts 404ing, check github.com/SimplifyJobs for the new repo name. Append :branch to override the default 'dev' branch.",
  "_docs_5": "IMPLEMENTED in watch.py + worker.js: include_terms (season filter on listing.terms; rows lacking a terms field are kept), require_active, exclude_companies (company-level blocklist), markdown_sources, atom_feeds, and a Workday adapter. keep() already falls back to keyword-only for sources with no category (e.g. vanshb03), so that source was never contributing zero.",
- "_docs_6": "PAY GATE (watch.py extract_pay / cloudflare/filters.mjs extractPay): only fires when an hourly $ figure is actually stated in the description (GH/Lever/Ashby inline, or a fetched Workday/Simplify desc) - no pay stated is ambiguous and never drops, per the rails. pay_floor_hourly: hard drop below this (positive evidence of low pay). pay_preferred_hourly: at/above this, no penalty. Between floor and preferred, the role only reaches Tier A / high-priority if it's a strong hardware/robotics fit (score >= pay_midband_min_score in watch.py; an explicit include_keywords title hit as the closest JS-side proxy, since the worker has no ported scoring table) - otherwise it still delivers, just demoted to Tier B / low-priority.",
- "ntfy_topic": "CHANGE-ME-set-the-NTFY_TOPIC-secret",
+ "_docs_6": "PAY GATE: a role must pay MORE than pay_floor_hourly, judged on the midpoint of the stated range (monthly and yearly pay is converted to hourly). Pay not stated: kept at target_companies and curated boards (the push says 'Pay not listed'), dropped everywhere else while offlist_requires_pay is true. pay_preferred_hourly / pay_midband_min_score are an optional second bar; 0 = off.",
+ "ntfy_topic": "iloveleetcode123",
  "max_alerts_per_run": 25,
  "max_age_days": 21,
  "push_max_age_days": 21,
  "_push_max_age_note": "Delivery-only: a role whose first-published date is known and older than this never buzzes the phone (it still lands on the board). No date stated = no proof it is old = still pushes.",
- "pay_floor_hourly": 30,
- "pay_preferred_hourly": 45,
- "pay_midband_min_score": 4,
+ "pay_floor_hourly": 44,
+ "pay_preferred_hourly": 0,
+ "pay_midband_min_score": 0,
+ "offlist_requires_pay": true,
  "require_active": true,
  "season_drop_terms": [
   "Summer 2026",
@@ -30,9 +31,7 @@
   "Software",
   "Software Engineering",
   "AI/ML/Data",
-  "Data Science, AI & Machine Learning",
-  "Quant",
-  "Hardware"
+  "Data Science, AI & Machine Learning"
  ],
  "soft_categories": [],
  "tagged_subregex": "",
@@ -58,7 +57,8 @@
   "finland",
   "norway",
   "czech",
-  "japan"
+  "japan",
+  "\\b(?:ON|BC|QC|AB), CA\\b"
  ],
  "_us_places_note": "City-only or state-name-only locations (\"San Francisco\", \"Austin\", \"Massachusetts\") have no \", CA\"-style code; without this they read as unknown geography and a strong role missed the top tier. Checked AFTER drop/tier-B countries, so a foreign city of the same name with its country listed still goes there.",
  "us_places": [
@@ -202,11 +202,11 @@
  "scoring": [
   [
    2,
-   "machine learning|\\bML\\b|\\bAI\\b|research engineer|inference|infrastructure|\\bsystems\\b|platform|back ?end|distributed|agent"
+   "machine learning|\\bML\\b|\\bAI\\b|deep learning|\\bLLMs?\\b|inference|infrastructure|platform|back ?end|distributed|agent"
   ],
   [
    1,
-   "software|\\bSWE\\b|developer|quant\\w*|trad(?:er|ing)|\\bFPGA\\b|hardware|engineer"
+   "software|\\bSWE\\b|\\bSDE\\b|developer|full ?stack|engineer"
   ],
   [
    -3,
@@ -335,9 +335,9 @@
  ],
  "edge_company_score": 0,
  "edge_companies": [],
- "_resume_fit_note": "Built from Brahmjot's resume: forkable Linux sandboxes for agents (namespaces, btrfs CoW, seccomp), RL rollouts/evals, ML serving on SageMaker + FastAPI, XGBoost/LLM ETL, multi-agent/MCP (HuddleAI), limit order book + Postgres (Over-Under), signal processing, quantum. Scored on a posting's duties+quals only. resume_fit_min is the bar for OFF-LIST companies.",
- "resume_fit_min": 8,
- "resume_fit_min_edge": 8,
+ "_resume_fit_note": "Generic SWE / AI / ML engineering keywords, NOT built from a resume yet. Scored on a posting's duties+quals only. resume_fit_min is the bar for OFF-LIST companies, which must also state pay above the floor.",
+ "resume_fit_min": 4,
+ "resume_fit_min_edge": 4,
  "_specialty_titles_note": "A generic software title naming an off_specialty (Android, Frontend, Infrastructure...) is never rescued by fit or edge company - the title says what the work is, even when the description is full of the company's domain words. on_specialty overrides it ('Onboard Infrastructure', 'Vehicle Platforms').",
  "off_specialty_titles": [
   "android",
@@ -382,40 +382,28 @@
  "fit_fetch_budget": 60,
  "resume_fit": [
   [
-   4,
-   "sandbox\\w*|namespaces|seccomp|cgroups|copy-on-write|micro-?VMs?|firecracker|gVisor|container (?:runtime|isolation|orchestration)|virtuali[sz]ation"
-  ],
-  [
-   4,
-   "RL environments?|reinforcement learning|rollouts?|\\bevals?\\b|evaluation (?:harness|infrastructure|framework|pipelines?)|agent (?:infrastructure|environments?|platform|tooling)|post-?training"
+   3,
+   "\\bLLMs?\\b|large language models?|generative AI|\\bgen ?AI\\b|agentic|multi-agent|AI agents|\\bMCP\\b|\\bRAG\\b|retrieval-augmented|prompt engineering|fine-?tun\\w*"
   ],
   [
    3,
-   "model serving|inference (?:infrastructure|serving|engine|optimi[sz]ation)|\\bMLOps\\b|ML (?:infrastructure|platform|systems)|SageMaker|deploy\\w* (?:ML )?models|real-time predictions|feature engineering|training pipelines?"
-  ],
-  [
-   3,
-   "\\bLLMs?\\b|large language models?|agentic|multi-agent|AI agents|LLM agents|\\bMCP\\b|tool use|\\bRAG\\b|retrieval-augmented|prompt engineering"
+   "model serving|model deployment|inference|\\bMLOps\\b|ML (?:infrastructure|platform|systems|models?)|machine learning (?:models?|systems|pipelines?)|deploy\\w* (?:ML )?models|feature engineering|training pipelines?|\\bevals?\\b"
   ],
   [
    2,
-   "distributed systems|low[- ]latency|high[- ]performance|performance (?:engineering|optimi[sz]ation)|systems programming|operating systems|Linux kernel|concurren\\w*"
+   "PyTorch|TensorFlow|JAX|deep learning|neural networks?|scikit-learn|Hugging ?Face"
   ],
   [
    2,
-   "order book|matching engine|trading systems?|market data|exchange connectivity|market making"
+   "distributed systems|scalab\\w+|low[- ]latency|high[- ]performance|concurren\\w*|microservices?"
   ],
   [
    2,
-   "PyTorch|deep learning|neural networks?|XGBoost|gradient boost\\w*|scikit-learn"
+   "REST(?:ful)? APIs?|\\bAPIs\\b|back-? ?end|full-? ?stack|PostgreSQL|\\bSQL\\b|databases?|data pipelines?"
   ],
   [
    2,
-   "FastAPI|REST(?:ful)? APIs?|backend services|PostgreSQL|Postgres|data pipelines?|\\bETL\\b"
-  ],
-  [
-   2,
-   "signal processing|\\bDSP\\b|quantum|time[- ]series|forecasting"
+   "software (?:development|engineering|design)|data structures|algorithms|code reviews?|production code"
   ],
   [
    1,
@@ -423,23 +411,19 @@
   ],
   [
    1,
-   "\\bC\\+\\+|\\bC/C\\+\\+"
+   "\\bJava\\b|\\bGo(?:lang)?\\b|\\bC\\+\\+|\\bRust\\b"
   ],
   [
    1,
-   "\\bLinux\\b"
+   "\\bDocker\\b|Kubernetes|\\bLinux\\b"
   ],
   [
    1,
-   "\\bDocker\\b|Kubernetes"
+   "\\bAWS\\b|\\bGCP\\b|Azure|cloud"
   ],
   [
    1,
-   "\\bAWS\\b|cloud"
-  ],
-  [
-   1,
-   "React|Next\\.js|TypeScript"
+   "React|Next\\.js|TypeScript|JavaScript"
   ]
  ],
  "display_names": {
@@ -559,7 +543,6 @@
   "pinterest",
   "togetherai",
   "gleanwork",
-  "xai",
   "figureai",
   "point72",
   "doordashusa",
@@ -582,7 +565,6 @@
   "physicalintelligence",
   "worldlabs",
   "cognition",
-  "cursor",
   "voleon",
   "decagon",
   "modal",
@@ -620,6 +602,38 @@
   "data engineer",
   "technologist"
  ],
+ "_role_note": "Title gate on every source, curated boards included: must match role_require and not role_block. Scientist / researcher / quant / data-science titles pass only when they also say software, engineer or developer.",
+ "role_require": [
+  "software",
+  "\\bSWE\\b",
+  "\\bSDE\\b",
+  "\\bdeveloper\\b",
+  "programmer",
+  "full[- ]?stack",
+  "back[- ]?end",
+  "machine learning",
+  "\\bML\\b",
+  "\\bAI\\b",
+  "\\bAI/?ML\\b",
+  "artificial intelligence",
+  "deep learning",
+  "\\bLLMs?\\b",
+  "agentic",
+  "\\bNLP\\b",
+  "inference",
+  "(?:infrastructure|platform) engineer\\w*",
+  "^(?:summer )?(?:20\\d\\d )?engineering intern\\b"
+ ],
+ "role_block": [
+  "^(?!.*\\b(?:software|engineer|engineering|developer)\\b).*(?:scientist|science|research|quant|trad(?:er|ing)|\\bresident\\b|\\bfellow|analyst)",
+  "developer (?:relation\\w*|technology)",
+  "technical (?:writer|support)",
+  "solutions engineer",
+  "product (?:design|intelligence|sourcing)",
+  "hardware (?:engineer|applications|development)",
+  "\\b(?:ASIC|FPGA|VLSI|SoC|electrical|optical|firmware|mechatronics)\\b",
+  "\\bresident\\b"
+ ],
  "exclude_keywords": [
   "^(?!.*\\bintern).*\\bco-?ops?\\b",
   "cooperative education",
@@ -633,7 +647,11 @@
   "\\bII\\b",
   "\\bIII\\b",
   "\\bIV\\b",
-  "\\bPhD\\b", "research scientist", "^research intern\\b", "doctoral", "post-?doc",
+  "\\bPhD\\b",
+  "research scientist",
+  "^research intern\\b",
+  "doctoral",
+  "post-?doc",
   "sales",
   "recruit",
   "marketing",
@@ -676,16 +694,9 @@
   "\\bM\\.?S\\.? (?:only|student)"
  ],
  "exclude_companies": [
-  "harvey",
-  "ramp\\b",
-  "rippling",
-  "stripe",
-  "palantir",
-  "mechanize",
-  "humana",
-  "xometry"
+  "ibm\\b"
  ],
- "_target_note": "TIER BAR. Any engineering intern role at a target company (or on a curated board below) pushes instantly. Roles anywhere else push only when the posting's duties+quals score >= resume_fit_min against resume_fit, and land at Tier B (quieter). Add/remove companies freely; editing this reseeds silently.",
+ "_target_note": "TIER BAR. A SWE / AI / ML engineering intern role at a target company (or on a curated board below) pushes unless its stated pay is too low. Roles anywhere else must also state pay above the floor and score >= resume_fit_min, and push quieter. Editing this reseeds silently.",
  "target_companies": [
   "google",
   "alphabet",
@@ -819,9 +830,13 @@
   "wolverine",
   "g-?research",
   "headlands",
-  "bridgewater"
+  "bridgewater",
+  "stripe",
+  "ramp\\b",
+  "rippling",
+  "palantir"
  ],
  "target_score": 3,
- "_exclude_note": "Already applied / rejected this cycle, or already signed. Remove a name to start alerting on it again.",
+ "_exclude_note": "Companies that never alert. Add companies you have applied to or been rejected by.",
  "_boards_note": "Curated boards are polled directly every run (fastest path). Slugs verified live during the fall 2026 internship watch. A bad slug only logs a WARN."
 }

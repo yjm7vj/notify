@@ -64,6 +64,16 @@ def ashby_pay(comp):
     return None
 
 
+def hourly_mid(rng):
+    """Midpoint of a (lo, hi) dollar range as an hourly rate, using the same
+    hourly / monthly / yearly magnitude rule as fmt_pay. None when unknown."""
+    if not rng:
+        return None
+    lo, hi = rng
+    per = 1 if hi <= HOURLY_MAX else HOURS_PER_YEAR if lo >= ANNUAL_MIN else HOURS_PER_MONTH
+    return (lo + hi) / 2 / per
+
+
 def _money(v):
     return f"{v:.2f}".rstrip("0").rstrip(".") if v % 1 else f"{int(v)}"
 

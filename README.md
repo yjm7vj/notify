@@ -6,13 +6,17 @@ jobs
 
 | Push | When |
 |---|---|
-| **High** | Any engineering intern role at a `target_companies` company or on a curated board (elite quant, frontier/AI labs, top startups), US, Summer 2027, BS-eligible |
-| **Default** | Same, at a big-tech company; or a role at ANY other company whose duties + quals strongly match my resume (`resume_fit` >= `resume_fit_min`): sandboxes/isolation, RL envs + evals, ML serving/MLOps, LLM agents/MCP, low-latency systems, order books |
-| Nothing | PhD/MS-only, wrong season, non-US, non-engineering, co-ops, companies in `exclude_companies` (already applied/rejected) |
+| **High** | A software, AI or ML engineering internship (US, Summer 2027) at a `target_companies` company or on a curated board |
+| **Default** | Same, at a big-tech company; or at any other company that states pay above the floor and matches `resume_fit` |
+| Nothing | Pay at or below $44/hr, other roles (quant research, trading, data science, hardware, design), wrong season, non-US, MS/PhD-only, `exclude_companies` |
+
+Pay is judged on the midpoint of the stated range, with weekly, monthly and yearly pay converted
+to hourly. If a target company doesn't state pay, the role still alerts and says "Pay not listed".
+Anywhere else, no stated pay means no alert (`offlist_requires_pay`).
 
 Tune everything in `config.json`: `target_companies`, `exclude_companies`, `resume_fit`,
 `resume_fit_min` (raise it if off-list alerts get noisy), curated `greenhouse`/`lever`/`ashby`
-slugs, `pay_floor_hourly`. Any filter edit reseeds silently, so it never floods.
+slugs, `role_require` / `role_block` (job titles), `pay_floor_hourly`. Any filter edit reseeds silently, so it never floods.
 
 ## Setup (5 min)
 
@@ -34,7 +38,7 @@ Tests: `python test_fit.py && python test_dedup.py && python test_delivery.py`.
 
 Sources, all public JSON, stdlib only, no API keys and no paid tiers:
 
-- curated **Greenhouse** (42), **Ashby** (14) and **Lever** (1) company boards, polled
+- curated **Greenhouse** (40), **Ashby** (13) and **Lever** (1) company boards, polled
   directly every run
 - the `listings.json` behind `SimplifyJobs/Summer2027-Internships`
 - an atom feed from the zshah101 Summer-2027 registry
@@ -44,9 +48,9 @@ Each source has a `policy` setting how hard it is filtered: curated boards skip 
 keyword gate (an "Engineering Intern" req at a hand-picked company is wanted outright),
 bulk/aggregator sources must hit `include_keywords`.
 
-Every role is filtered (season, geography, seniority, pay floor), then **scored**
+Every role is filtered (role, season, geography, seniority, pay floor), then **scored**
 software/ML-first: ML / inference / infra / distributed / agents `+2`, generic software /
-SWE / quant / trading `+1`, PhD / MBA / master's-only `-3`. Every relevant role is
+SWE / developer `+1`, PhD / MBA / master's-only `-3`. Every relevant role is
 pushed; company size only sets how loud:
 
 - **high** - Tier A at a startup or other non-`big_companies` company.
@@ -55,7 +59,7 @@ pushed; company size only sets how loud:
 - **not pushed** - everything else. Still recorded in `roles.json` for reference.
 
 Each push shows pay when the posting states it (the ATS's structured range, or an hourly
-figure from the description; salaries also show an hourly equivalent), plus absolute
+or salary figure from the description; salaries also show an hourly equivalent), plus absolute
 **Posted** and **Found** stamps in US Eastern, so a notification still makes sense a week
 later. Each notification has an Apply button.
 
@@ -71,10 +75,10 @@ topic and local filters stay out of the repo). A key there overrides the same ke
 
 **Targeting**
 
-- `target_companies` (133): name regexes. Any engineering intern role at one of these
+- `target_companies` (137): name regexes. Any engineering intern role at one of these
   clears the tier bar outright.
-- `exclude_companies` (8): already applied, rejected, or signed. Remove a name to start
-  alerting on it again.
+- `exclude_companies`: companies that never alert. Add places you have
+  applied to or been rejected by.
 - `big_companies` (115): established corporates. Their roles still push, just at default
   instead of high. Editing this list does not trigger a reseed.
 - `greenhouse` / `lever` / `ashby` / `workday`: curated boards. Add your targets; a newly
@@ -82,10 +86,9 @@ topic and local filters stay out of the repo). A key there overrides the same ke
 
 **Fit** - how an off-list company still reaches you
 
-- `resume_fit`: 15 `[weight, regex]` rows built from the resume's distinctive skills
-  (agent sandboxes/isolation, RL envs + evals, ML serving/MLOps, LLM agents/MCP,
-  low-latency systems, order books). A generic SWE title at ANY company surfaces when its
-  description scores at least `resume_fit_min` (8). Raise it if off-list alerts get noisy.
+- `resume_fit`: `[weight, regex]` rows of generic SWE / AI / ML engineering skills. Replace them
+  with your own skills for better matches. A role at an off-list company surfaces when its
+  description scores at least `resume_fit_min` (4). Raise it if off-list alerts get noisy.
   Only the posting's duties + qualifications are scored: `fit.py` splits on headings and
   drops the company blurb and the benefits tail.
 - `off_specialty_titles` (26): Android, Frontend, Infrastructure and friends. A title
@@ -99,10 +102,10 @@ topic and local filters stay out of the repo). A key there overrides the same ke
 - `us_places` (112): US city and state names, so "San Francisco" or "Massachusetts" with
   no ", CA"-style code still counts as US.
 - `include_keywords`, `exclude_keywords`, `include_categories`.
-- `pay_floor_hourly` (30) / `pay_preferred_hourly` (45) / `pay_midband_min_score` (4):
-  only fires when a posting states an hourly $ figure, so no stated pay never drops a
-  role. Below the floor is a hard drop; between the floor and the preferred rate, only a
-  strong-scoring role still reaches Tier A.
+- `role_require` / `role_block`: title gate applied to every source, curated boards included.
+- `pay_floor_hourly` (44): stated pay must be higher than this.
+- `offlist_requires_pay`: drop off-list roles that don't state pay.
+- `pay_preferred_hourly` / `pay_midband_min_score`: optional second pay bar, off at 0.
 - `max_age_days` / `push_max_age_days` (21): a role whose first-published date is known
   and older than this lands on the board without buzzing the phone.
 
@@ -123,7 +126,7 @@ Tests: `python test_fit.py && python test_dedup.py && python test_delivery.py`.
 
 ## Differences from upstream vigil
 
-- Scoring retuned from hardware/robotics to SWE / ML / AI-infra / quant.
+- Scoring and title filters retuned from hardware/robotics to SWE / AI / ML engineering.
 - Added the `target_companies` tier bar and the `resume_fit` rescue path for off-list
   companies.
 - The optional Cloudflare worker is gone (its filters were hardware-specific), so Actions
