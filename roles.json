@@ -1,5 +1,65 @@
 [
 {
+"id": "ls:f845f125-fa49-4e15-a653-128534761cd4",
+"company": "DV Trading",
+"title": "Software Engineer Intern",
+"location": "NYC",
+"url": "https://job-boards.greenhouse.io/dvtrading/jobs/4719119005",
+"score": 4,
+"tier": "B",
+"posted": 1786412058,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$50/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798237600.6512032,
+"delivery": "board"
+},
+{
+"id": "ls:53349dba-052e-4667-bc87-a3162afa6b94",
+"company": "C3.ai",
+"title": "Software Engineer Intern",
+"location": "Redwood City, CA",
+"url": "https://c3.ai/job-description/8739037002?gh_jid=8739037002",
+"score": 4,
+"tier": "B",
+"posted": 1788203992,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$8,000-10,000/mo (~$46-58/hr)",
+"bigco": false,
+"geo": "us",
+"found": 1798237600.6512032,
+"delivery": "board"
+},
+{
+"id": "ls:335f80f5-c466-4364-a041-7daa9748daa0",
+"company": "HP IQ",
+"title": "Software Engineer Intern - AML Platform",
+"location": "SF",
+"url": "https://job-boards.greenhouse.io/hpiq/jobs/6114781004",
+"score": 6,
+"tier": "B",
+"posted": 1788217502,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$40-50/hr",
+"bigco": true,
+"geo": "us",
+"found": 1798237600.6512032,
+"delivery": "board"
+},
+{
 "id": "ls:31b95070-c5a6-4523-b7d4-54fbaa062677",
 "company": "Appian",
 "title": "Software Engineer Intern",
@@ -10816,26 +10876,6 @@
 "season": "Summer 2027",
 "pay": "",
 "bigco": false,
-"geo": "us",
-"found": 0,
-"delivery": "board"
-},
-{
-"id": "ls:335f80f5-c466-4364-a041-7daa9748daa0",
-"company": "HP IQ",
-"title": "Software Engineer Intern - AML Platform",
-"location": "SF",
-"url": "https://job-boards.greenhouse.io/hpiq/jobs/6114781004",
-"score": 6,
-"tier": "B",
-"posted": 1788217502,
-"published": 0,
-"terms": [
-"Summer 2027"
-],
-"season": "Summer 2027",
-"pay": "$40-50/hr",
-"bigco": true,
 "geo": "us",
 "found": 0,
 "delivery": "board"
