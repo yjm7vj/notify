@@ -1,5 +1,65 @@
 [
 {
+"id": "ls:bdf30f76-458b-4527-9924-6423f7c5ebd4",
+"company": "DV Trading",
+"title": "AI Engineer Intern",
+"location": "Chicago, IL",
+"url": "https://job-boards.greenhouse.io/dvtrading/jobs/4732429005",
+"score": 6,
+"tier": "B",
+"posted": 1788992998,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$40-50/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798238287.4135933,
+"delivery": "board"
+},
+{
+"id": "ls:9cd21651-921e-42a7-a95f-01b1f4bea964",
+"company": "Tanium",
+"title": "Software Engineer Intern - Summer 2027",
+"location": "Emeryville, CA, Durham, NC",
+"url": "https://job-boards.greenhouse.io/tanium/jobs/8181017",
+"score": 4,
+"tier": "B",
+"posted": 1789090647,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$55/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798238287.4135933,
+"delivery": "board"
+},
+{
+"id": "ls:b1d0db5d-2ecc-4ad8-8fdd-ad33cabd3059",
+"company": "DV Trading",
+"title": "Software Developer Intern",
+"location": "NYC",
+"url": "https://job-boards.greenhouse.io/dvtrading/jobs/4733138005",
+"score": 4,
+"tier": "B",
+"posted": 1789165753,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$50/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798238287.4135933,
+"delivery": "board"
+},
+{
 "id": "ls:f845f125-fa49-4e15-a653-128534761cd4",
 "company": "DV Trading",
 "title": "Software Engineer Intern",
