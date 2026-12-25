@@ -8719,11 +8719,12 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": 25.0,
-"core_fit": 5,
+"core_fit": 7,
 "pay_range": [
 25.0,
 25.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:1f9e40fa-bda2-4366-8040-720e0b377855": {
 "clearance": false,
@@ -8740,8 +8741,9 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": null,
-"core_fit": 3,
-"pay_range": null
+"core_fit": 6,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:9087bc41-b156-4019-8980-d8b788c06190": {
 "clearance": false,
@@ -8759,7 +8761,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:f6398163-4e7d-4ddd-aaab-04adafd0ee67": {
 "clearance": false,
@@ -9068,8 +9071,9 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": null,
-"core_fit": 2,
-"pay_range": null
+"core_fit": 6,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:8380f6f8-d9af-4411-9bf0-e340bc47df59": {
 "clearance": false,
@@ -9195,7 +9199,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 9,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:f9299641-0cec-447d-8ed6-26445441d4ec": {
 "clearance": false,
@@ -9222,7 +9227,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:e1ea5b8d-6e80-475e-9760-7cf18814dbfb": {
 "clearance": false,
@@ -9300,10 +9306,11 @@
 "clearance": false,
 "hw": false,
 "grad_bad": false,
-"grad_only": false,
+"grad_only": true,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:cd52d493-1bc9-4b16-aadc-1f73f8a88355": {
 "clearance": false,
@@ -9311,8 +9318,9 @@
 "grad_bad": true,
 "grad_only": false,
 "pay": null,
-"core_fit": 6,
-"pay_range": null
+"core_fit": 9,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:af9ad2a9-dee9-44f4-abc5-b30f9c1df4e4": {
 "clearance": false,
@@ -9446,8 +9454,9 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": null,
-"core_fit": 0,
-"pay_range": null
+"core_fit": 3,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:870cc93e-557c-4662-95bf-2cf7b7e1fbb3": {
 "clearance": false,
@@ -26714,7 +26723,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:c25d28e1-efc5-48f1-a32a-2301221e190c": {
 "clearance": false,
