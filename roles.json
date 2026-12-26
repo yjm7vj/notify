@@ -1,5 +1,25 @@
 [
 {
+"id": "ls:022b45e8-7491-4038-b4cc-3e24f1d040a4",
+"company": "Flagship Pioneering",
+"title": "Machine Learning Intern",
+"location": "Cambridge, MA",
+"url": "https://boards.greenhouse.io/flagshippioneeringinc/jobs/8782467002",
+"score": 5,
+"tier": "B",
+"posted": 1793649148,
+"published": 0,
+"terms": [
+"N/A"
+],
+"season": "N/A",
+"pay": "$7,000-9,000/mo (~$40-52/hr)",
+"bigco": false,
+"geo": "us",
+"found": 1798244526.3483415,
+"delivery": "board"
+},
+{
 "id": "ls:484795df-9f5d-4137-aada-8bc8059146a3",
 "company": "Tenstorrent",
 "title": "AI Software Intern",
