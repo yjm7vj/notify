@@ -16001,11 +16001,12 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": 25.0,
-"core_fit": 5,
+"core_fit": 9,
 "pay_range": [
 25.0,
 25.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:ea6f9242-a347-4b62-84f1-9e5e84e5ba50": {
 "clearance": false,
@@ -16014,7 +16015,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:a5485083-cfbd-4ff6-9b07-9cdf7b51cc81": {
 "clearance": false,
@@ -16023,7 +16025,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:83837a5d-35ff-46a0-b8ae-738e607d33c5": {
 "clearance": false,
