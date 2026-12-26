@@ -1,5 +1,28 @@
 [
 {
+"id": "ls:c9b6e057-a2e6-4569-82c2-9e595b27ae5b",
+"company": "Oscar Health",
+"title": "Software Engineer Intern",
+"location": "NYC",
+"url": "https://oscarhealth.com/careers/jobs?gh_jid=8407472",
+"score": 4,
+"tier": "B",
+"posted": 1795458321,
+"published": 0,
+"terms": [
+"Winter 2027",
+"Spring 2028",
+"Summer 2028",
+"Winter 2028"
+],
+"season": "Winter 2027",
+"pay": "$57/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798266707.5077813,
+"delivery": "board"
+},
+{
 "id": "wd:nvidia:/job/Switzerland-Zurich/AI-Compiler-Formal-Verification-Intern_JR2027025",
 "company": "NVIDIA",
 "title": "AI Compiler Formal Verification Intern",
