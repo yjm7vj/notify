@@ -16820,11 +16820,12 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": 25.0,
-"core_fit": 2,
+"core_fit": 6,
 "pay_range": [
 25.0,
 25.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:7b39170d-3c04-4950-9d6e-71f7c52be118": {
 "clearance": false,
