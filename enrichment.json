@@ -16540,12 +16540,13 @@
 "hw": false,
 "grad_bad": false,
 "grad_only": true,
-"pay": 28.0,
-"core_fit": 7,
+"pay": 48.0,
+"core_fit": 10,
 "pay_range": [
 28.0,
-28.0
-]
+68.0
+],
+"v": "d9af1e88"
 },
 "ls:d5a30e45-f930-4281-8553-61e6a7d76bb3": {
 "clearance": false,
