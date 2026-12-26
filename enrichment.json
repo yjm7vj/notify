@@ -16874,11 +16874,12 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": 50.0,
-"core_fit": 0,
+"core_fit": 4,
 "pay_range": [
 50.0,
 50.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:b289619b-f028-4230-b7a7-6315b92066ef": {
 "clearance": false,
