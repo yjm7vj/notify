@@ -7435,7 +7435,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:724bc530-f375-4c7d-8605-6ece1804c72a": {
 "clearance": false,
@@ -15840,7 +15841,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:51721c6e-7373-4e16-8508-6d390c350eb6": {
 "clearance": false,
@@ -15866,8 +15868,9 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": null,
-"core_fit": 7,
-"pay_range": null
+"core_fit": 12,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:43f7ecaa-0193-44aa-b739-75cab255510d": {
 "clearance": false,
