@@ -16320,7 +16320,8 @@
 "pay_range": [
 23.63,
 23.63
-]
+],
+"v": "d9af1e88"
 },
 "ls:b32a528b-ad62-4c61-b574-1cc0e45d394b": {
 "clearance": false,
@@ -16329,7 +16330,8 @@
 "grad_only": false,
 "pay": null,
 "core_fit": 0,
-"pay_range": null
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:cea3cf41-7e95-4fed-a73b-125fa23ce04c": {
 "clearance": false,
