@@ -15508,11 +15508,12 @@
 "grad_bad": false,
 "grad_only": true,
 "pay": 68.5,
-"core_fit": 10,
+"core_fit": 13,
 "pay_range": [
 62.0,
 75.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:c267ac77-cf36-46c9-8ade-0c7e564d152e": {
 "clearance": false,
@@ -15520,8 +15521,9 @@
 "grad_bad": false,
 "grad_only": true,
 "pay": null,
-"core_fit": 2,
-"pay_range": null
+"core_fit": 6,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:b80c73b2-8965-4d66-bb3b-ade96bd3a1f3": {
 "clearance": false,
