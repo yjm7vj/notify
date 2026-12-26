@@ -16887,11 +16887,12 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": 50.0,
-"core_fit": 6,
+"core_fit": 7,
 "pay_range": [
 50.0,
 50.0
-]
+],
+"v": "d9af1e88"
 },
 "ls:b482502c-37d5-4da2-8d19-bc7a1356fd29": {
 "clearance": false,

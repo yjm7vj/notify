@@ -1,5 +1,25 @@
 [
 {
+"id": "ls:b289619b-f028-4230-b7a7-6315b92066ef",
+"company": "ICONIQ Capital",
+"title": "AI Engineer Intern",
+"location": "NYC",
+"url": "https://job-boards.greenhouse.io/iconiqhandshake/jobs/8386455",
+"score": 6,
+"tier": "B",
+"posted": 1794601419,
+"published": 0,
+"terms": [
+"N/A"
+],
+"season": "N/A",
+"pay": "$50/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798288513.0850444,
+"delivery": "board"
+},
+{
 "id": "ls:f8b9290a-c40c-41ac-8a11-71628a1c4e5e",
 "company": "ICONIQ Capital",
 "title": "Engineering Intern",
