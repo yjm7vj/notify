@@ -1,5 +1,45 @@
 [
 {
+"id": "ls:6f84906a-1c80-4e4e-9e1e-e9823c821842",
+"company": "Addepar",
+"title": "AI Engineer Intern",
+"location": "NYC",
+"url": "https://job-boards.greenhouse.io/addepar1/jobs/8927543002",
+"score": 6,
+"tier": "B",
+"posted": 1794327489,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$54/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798247104.2607157,
+"delivery": "board"
+},
+{
+"id": "ls:4d0d75c7-3dee-4949-8213-a6940fd8a2e9",
+"company": "Addepar",
+"title": "Software Engineer Intern",
+"location": "NYC",
+"url": "https://job-boards.greenhouse.io/addepar1/jobs/8927531002",
+"score": 4,
+"tier": "B",
+"posted": 1794327450,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$48/hr",
+"bigco": false,
+"geo": "us",
+"found": 1798247104.2607157,
+"delivery": "board"
+},
+{
 "id": "ls:c924f746-7ad7-4688-a1d2-00db70c70823",
 "company": "Zoox",
 "title": "Software Engineer Intern - Software Systems",
