@@ -1,5 +1,25 @@
 [
 {
+"id": "ls:c924f746-7ad7-4688-a1d2-00db70c70823",
+"company": "Zoox",
+"title": "Software Engineer Intern - Software Systems",
+"location": "Foster City, CA",
+"url": "https://jobs.lever.co/zoox/8b32157b-ab44-4078-85ea-1d8d7b747a20/apply",
+"score": 4,
+"tier": "B",
+"posted": 1793932597,
+"published": 0,
+"terms": [
+"Summer 2027"
+],
+"season": "Summer 2027",
+"pay": "$6,500-9,500/mo (~$38-55/hr)",
+"bigco": false,
+"geo": "us",
+"found": 1798245763.0285041,
+"delivery": "board"
+},
+{
 "id": "ls:022b45e8-7491-4038-b4cc-3e24f1d040a4",
 "company": "Flagship Pioneering",
 "title": "Machine Learning Intern",
