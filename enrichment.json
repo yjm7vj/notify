@@ -16564,8 +16564,9 @@
 "grad_bad": false,
 "grad_only": false,
 "pay": null,
-"core_fit": 1,
-"pay_range": null
+"core_fit": 8,
+"pay_range": null,
+"v": "d9af1e88"
 },
 "ls:a8cb5ac6-a7fe-44a7-80a9-e11ab5ca605a": {
 "clearance": false,
